@@ -18,6 +18,7 @@ def test_buy_one_item(page: Page):
     expect(inventory_page.cart_badge).to_have_text("1")
 
     inventory_page.go_to_cart()
+    expect(page).to_have_url("https://www.saucedemo.com/cart.html")
     expect(cart_page.item_name).to_have_text("Sauce Labs Backpack")
 
     cart_page.go_to_checkout()
