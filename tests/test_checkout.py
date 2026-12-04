@@ -5,20 +5,17 @@ from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 
 
-def test_buy_one_item(page: Page):
-    login_page = LoginPage(page)
-    inventory_page = InventoryPage(page)
-    cart_page = CartPage(page)
-    checkout_page = CheckoutPage(page)
-
-    login_page.open()
-    login_page.login("standard_user", "secret_sauce")
+def test_buy_one_item(logged_in_page: Page):
+    
+    inventory_page = InventoryPage(logged_in_page)
+    cart_page = CartPage(logged_in_page)
+    checkout_page = CheckoutPage(logged_in_page)
 
     inventory_page.add_backpack_to_cart()
     expect(inventory_page.cart_badge).to_have_text("1")
 
     inventory_page.go_to_cart()
-    expect(page).to_have_url("https://www.saucedemo.com/cart.html")
+    expect(logged_in_page).to_have_url("https://www.saucedemo.com/cart.html")
     expect(cart_page.item_name).to_have_text("Sauce Labs Backpack")
 
     cart_page.go_to_checkout()
