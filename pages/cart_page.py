@@ -5,7 +5,7 @@ class CartPage:
         self.page = page
         
         # Locators for this page        
-        self.item_name = page.locator(".inventory_item_name")
+        self.item_name = page.locator(".cart_item .inventory_item_name")
         self.checkout_button = page.locator("#checkout")
 
     def go_to_checkout(self):
