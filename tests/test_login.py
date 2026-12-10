@@ -1,6 +1,8 @@
+import pytest
 from playwright.sync_api import Page, expect
 
-
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_login_with_valid_user(page: Page):
     # 1. Open the site
     page.goto("https://www.saucedemo.com/")
@@ -14,6 +16,7 @@ def test_login_with_valid_user(page: Page):
     expect(page).to_have_url("https://www.saucedemo.com/inventory.html")
     expect(page.locator(".title")).to_have_text("Products")
 
+@pytest.mark.regression
 def test_login_with_wrong_password(page: Page):
     page.goto("https://www.saucedemo.com/")
 
