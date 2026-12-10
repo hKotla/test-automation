@@ -1,13 +1,10 @@
-import pytest
-
 from playwright.sync_api import Page, expect
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 
-@pytest.mark.smoke
-@pytest.mark.regression
+
 def test_buy_one_item(logged_in_page: Page):
     
     inventory_page = InventoryPage(logged_in_page)
