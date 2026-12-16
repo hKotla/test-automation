@@ -15,4 +15,16 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - run: pytest
+
+      - name: Run tests
+        run: pytest
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: |
+            report.html
+            test-results/
+          if-no-files-found: ignore
