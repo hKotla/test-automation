@@ -15,7 +15,7 @@ def auth_token():
     return response.json()["token"]
 
 @pytest.fixture
-def created_booking():
+def created_booking(auth_token):
     new_booking = {
         "firstname": "Hari",
         "lastname": "Tester",
@@ -33,10 +33,13 @@ def created_booking():
 
     yield booking_id
 
-    requests.delete(
+    cleanup_response = requests.delete(
         f"{BASE_URL}/booking/{booking_id}",
         headers={"Cookie": f"token={auth_token}"},
     )
+
+    # The Restful Booker API returns 201 for a successful deletion, but it may also return 405 if the booking was already deleted or if the method is not allowed. We accept both as valid outcomes for cleanup.
+    assert cleanup_response.status_code in (201, 405)
 
 def test_get_all_bookings():
     response = requests.get(f"{BASE_URL}/booking")
