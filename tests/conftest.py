@@ -1,3 +1,4 @@
+import os
 import pytest
 from pages.login_page import LoginPage
 
@@ -5,5 +6,9 @@ from pages.login_page import LoginPage
 def logged_in_page(page):
     login_page = LoginPage(page)
     login_page.open()
-    login_page.login("standard_user", "secret_sauce")
+
+    username = os.environ["SAUCE_USERNAME"]
+    password = os.environ["SAUCE_PASSWORD"]
+    login_page.login(username, password)
+    
     yield page

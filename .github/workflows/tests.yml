@@ -18,6 +18,9 @@ jobs:
 
       - name: Run tests
         run: pytest
+        env:
+            SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+            SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
 
       - name: Upload test report
         if: always()
