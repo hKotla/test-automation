@@ -1,5 +1,6 @@
 import requests
 import pytest
+import os
 
 BASE_URL = "https://restful-booker.herokuapp.com"
 
@@ -9,7 +10,8 @@ pytestmark = [pytest.mark.api, pytest.mark.regression]
 def auth_token():
     response = requests.post(
         f"{BASE_URL}/auth",
-        json={"username": "admin", "password": "password123"},
+        json={"username": os.environ["BOOKER_USERNAME"], 
+              "password": os.environ["BOOKER_PASSWORD"]},
     )
     assert response.status_code == 200, f"Expected status code 200, got {response.status_code}"
     return response.json()["token"]
